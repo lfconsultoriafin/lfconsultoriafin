@@ -71,7 +71,7 @@
       letter-spacing: 0.06em !important; text-transform: uppercase;
       transition: background 0.2s !important;
     }
-    .nav-cta:hover { background: var(--gold-d) !important; }
+    .nav-cta:hover { background: var(--gold-d) !important; } .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 10px; background: transparent; border: 1px solid rgba(255,255,255,0.35); border-radius: 6px; cursor: pointer; } .nav-toggle span { display: block; height: 2px; background: var(--white); border-radius: 2px; }
 
     /* ─── HERO ────────────────────────────────── */
     #hero {
@@ -515,7 +515,7 @@
       .dif-grid { grid-template-columns: 1fr 1fr; }
       .form-row { grid-template-columns: 1fr; }
       nav { padding: 0 5%; }
-      .nav-links { display: none; }
+      .nav-toggle { display: flex; } .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--navy); padding: 0.5rem 7% 1rem; border-bottom: 3px solid var(--gold); } .nav-links.open { display: flex; } .nav-links li { width: 100%; } .nav-links a { display: block; padding: 0.9rem 0; font-size: 0.95rem; color: rgba(255,255,255,0.85); } .nav-links .nav-cta { text-align: center; margin-top: 0.5rem; }
       section { padding: 72px 5%; }
     }
 
@@ -547,7 +547,7 @@
     <strong>LF CONSULTORIA</strong>
     <span>ESTRATÉGIA · RESULTADO</span>
   </div>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button><ul class="nav-links" id="nav-links">
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#como-funciona">Como Funciona</a></li>
@@ -1049,5 +1049,5 @@
   </div>
 </footer>
 
-</body>
+<script>(function(){var t=document.querySelector('.nav-toggle');var m=document.getElementById('nav-links');if(!t||!m)return;t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Abrir menu');});});})();</script></body>
 </html>
